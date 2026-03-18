@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.11.2 on win32)" generated="2026-03-11T17:18:59.565522" rpa="false" schemaversion="5">
+<suite id="s1" name="Q1 Duplicate Items" source="C:\Users\kinaa603\MobileAPP_TTB_Test\src\scripts\question_1\q1_duplicate_items.robot">
+<test id="s1-t1" name="Check Duplicate Items From List A And List B" line="10">
+<kw name="Find Duplicate Items" owner="list_duplicate_keywords">
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-03-11T17:18:59.825872" level="INFO">${duplicates} = []</msg>
+<var>${duplicates}</var>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="List Should Contain Value" owner="Collections">
+<arg>${list_b}</arg>
+<arg>${item}</arg>
+<doc>Fails if the ``value`` is not found from ``list``.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<msg time="2026-03-11T17:18:59.825872" level="INFO">${exists} = True</msg>
+<var>${exists}</var>
+<arg>List Should Contain Value</arg>
+<arg>${list_b}</arg>
+<arg>${item}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="${exists}">
+<kw name="Append To List" owner="Collections">
+<arg>${duplicates}</arg>
+<arg>${item}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</if>
+<var name="${item}">1</var>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="List Should Contain Value" owner="Collections">
+<arg>${list_b}</arg>
+<arg>${item}</arg>
+<doc>Fails if the ``value`` is not found from ``list``.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<msg time="2026-03-11T17:18:59.825872" level="INFO">${exists} = True</msg>
+<var>${exists}</var>
+<arg>List Should Contain Value</arg>
+<arg>${list_b}</arg>
+<arg>${item}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="${exists}">
+<kw name="Append To List" owner="Collections">
+<arg>${duplicates}</arg>
+<arg>${item}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</if>
+<var name="${item}">2</var>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="List Should Contain Value" owner="Collections">
+<arg>${list_b}</arg>
+<arg>${item}</arg>
+<doc>Fails if the ``value`` is not found from ``list``.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<msg time="2026-03-11T17:18:59.825872" level="INFO">${exists} = True</msg>
+<var>${exists}</var>
+<arg>List Should Contain Value</arg>
+<arg>${list_b}</arg>
+<arg>${item}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="${exists}">
+<kw name="Append To List" owner="Collections">
+<arg>${duplicates}</arg>
+<arg>${item}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</if>
+<var name="${item}">3</var>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="List Should Contain Value" owner="Collections">
+<arg>${list_b}</arg>
+<arg>${item}</arg>
+<doc>Fails if the ``value`` is not found from ``list``.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<msg time="2026-03-11T17:18:59.825872" level="INFO">${exists} = True</msg>
+<var>${exists}</var>
+<arg>List Should Contain Value</arg>
+<arg>${list_b}</arg>
+<arg>${item}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="${exists}">
+<kw name="Append To List" owner="Collections">
+<arg>${duplicates}</arg>
+<arg>${item}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</if>
+<var name="${item}">5</var>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="List Should Contain Value" owner="Collections">
+<arg>${list_b}</arg>
+<arg>${item}</arg>
+<doc>Fails if the ``value`` is not found from ``list``.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<msg time="2026-03-11T17:18:59.825872" level="INFO">${exists} = True</msg>
+<var>${exists}</var>
+<arg>List Should Contain Value</arg>
+<arg>${list_b}</arg>
+<arg>${item}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="${exists}">
+<kw name="Append To List" owner="Collections">
+<arg>${duplicates}</arg>
+<arg>${item}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</if>
+<var name="${item}">6</var>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="List Should Contain Value" owner="Collections">
+<msg time="2026-03-11T17:18:59.825872" level="FAIL">[ 3 | 2 | 1 | 5 | 6 | 0 ] does not contain value '8'.</msg>
+<arg>${list_b}</arg>
+<arg>${item}</arg>
+<doc>Fails if the ``value`` is not found from ``list``.</doc>
+<status status="FAIL" start="2026-03-11T17:18:59.825872" elapsed="0.000000">[ 3 | 2 | 1 | 5 | 6 | 0 ] does not contain value '8'.</status>
+</kw>
+<msg time="2026-03-11T17:18:59.825872" level="INFO">${exists} = False</msg>
+<var>${exists}</var>
+<arg>List Should Contain Value</arg>
+<arg>${list_b}</arg>
+<arg>${item}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="${exists}">
+<kw name="Append To List" owner="Collections">
+<arg>${duplicates}</arg>
+<arg>${item}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="NOT RUN" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</if>
+<var name="${item}">8</var>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="List Should Contain Value" owner="Collections">
+<msg time="2026-03-11T17:18:59.825872" level="FAIL">[ 3 | 2 | 1 | 5 | 6 | 0 ] does not contain value '9'.</msg>
+<arg>${list_b}</arg>
+<arg>${item}</arg>
+<doc>Fails if the ``value`` is not found from ``list``.</doc>
+<status status="FAIL" start="2026-03-11T17:18:59.825872" elapsed="0.000000">[ 3 | 2 | 1 | 5 | 6 | 0 ] does not contain value '9'.</status>
+</kw>
+<msg time="2026-03-11T17:18:59.825872" level="INFO">${exists} = False</msg>
+<var>${exists}</var>
+<arg>List Should Contain Value</arg>
+<arg>${list_b}</arg>
+<arg>${item}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="${exists}">
+<kw name="Append To List" owner="Collections">
+<arg>${duplicates}</arg>
+<arg>${item}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="NOT RUN" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</if>
+<var name="${item}">9</var>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</iter>
+<var>${item}</var>
+<value>@{list_a}</value>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</for>
+<return>
+<value>${duplicates}</value>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</return>
+<msg time="2026-03-11T17:18:59.825872" level="INFO">${duplicates} = ['1', '2', '3', '5', '6']</msg>
+<var>${duplicates}</var>
+<arg>${LIST_A}</arg>
+<arg>${LIST_B}</arg>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-03-11T17:18:59.825872" level="INFO">${expected} = ['1', '2', '3', '5', '6']</msg>
+<var>${expected}</var>
+<arg>1</arg>
+<arg>2</arg>
+<arg>3</arg>
+<arg>5</arg>
+<arg>6</arg>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-03-11T17:18:59.825872" level="INFO">['1', '2', '3', '5', '6']</msg>
+<arg>${duplicates}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${duplicates}</arg>
+<arg>${expected}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:18:59.825872" elapsed="0.000000"/>
+</test>
+<status status="PASS" start="2026-03-11T17:18:59.566520" elapsed="0.275022"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Q1 Duplicate Items" id="s1" pass="1" fail="0" skip="0">Q1 Duplicate Items</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

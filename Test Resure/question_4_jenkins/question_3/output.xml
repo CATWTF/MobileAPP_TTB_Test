@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.11.2 on win32)" generated="2026-03-11T17:19:01.044941" rpa="false" schemaversion="5">
+<suite id="s1" name="Q3 Get User Profile Api" source="C:\Users\kinaa603\MobileAPP_TTB_Test\src\scripts\question_3\q3_get_user_profile_api.robot">
+<test id="s1-t1" name="Get User Profile Success" line="8">
+<kw name="Get Existing User Profile" owner="api_user_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Create Reqres Session" owner="api.common">
+<status status="NOT RUN" start="2026-03-11T17:19:01.325009" elapsed="0.000000"/>
+</kw>
+<kw name="Get User Profile By Id" owner="api.common">
+<var>${response}</var>
+<arg>${user_id}</arg>
+<status status="NOT RUN" start="2026-03-11T17:19:01.325009" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${status_code}</var>
+<arg>${response.status_code}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:01.326009" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${response_json}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:01.326009" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${status_code}</value>
+<value>${response_json}</value>
+<status status="NOT RUN" start="2026-03-11T17:19:01.326009" elapsed="0.000000"/>
+</return>
+<status status="NOT RUN" start="2026-03-11T17:19:01.325009" elapsed="0.001000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${user_id}</arg>
+<arg>${existing_user}[id]</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.326009" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-11T17:19:01.327017" level="INFO">${user_data} = {'id': 12, 'email': 'rachel.howell@reqres.in', 'first_name': 'Rachel', 'last_name': 'Howell', 'avatar': 'https://reqres.in/img/faces/12-image.jpg'}</msg>
+<var>${user_data}</var>
+<arg>id=${existing_user}[id]</arg>
+<arg>email=${existing_user}[email]</arg>
+<arg>first_name=${existing_user}[first_name]</arg>
+<arg>last_name=${existing_user}[last_name]</arg>
+<arg>avatar=${existing_user}[avatar]</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.326009" elapsed="0.001008"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-11T17:19:01.327017" level="INFO">${response_json} = {'data': {'id': 12, 'email': 'rachel.howell@reqres.in', 'first_name': 'Rachel', 'last_name': 'Howell', 'avatar': 'https://reqres.in/img/faces/12-image.jpg'}}</msg>
+<var>${response_json}</var>
+<arg>data=${user_data}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.327017" elapsed="0.000000"/>
+</kw>
+<return>
+<value>200</value>
+<value>${response_json}</value>
+<status status="PASS" start="2026-03-11T17:19:01.327017" elapsed="0.000000"/>
+</return>
+<status status="PASS" start="2026-03-11T17:19:01.326009" elapsed="0.001008"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:01.325009" elapsed="0.002008"/>
+</if>
+<msg time="2026-03-11T17:19:01.328015" level="INFO">${status_code} = 200</msg>
+<msg time="2026-03-11T17:19:01.328015" level="INFO">${json} = {'data': {'id': 12, 'email': 'rachel.howell@reqres.in', 'first_name': 'Rachel', 'last_name': 'Howell', 'avatar': 'https://reqres.in/img/faces/12-image.jpg'}}</msg>
+<var>${status_code}</var>
+<var>${json}</var>
+<arg>${existing_user}[id]</arg>
+<status status="PASS" start="2026-03-11T17:19:01.324009" elapsed="0.004006"/>
+</kw>
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real' and (${status_code} == 401 or ${status_code} == 403)">
+<kw name="Skip" owner="BuiltIn">
+<arg>Reqres API is not accessible from this environment (${status_code})</arg>
+<doc>Skips the rest of the current test.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:01.328015" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:01.328015" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:01.328015" elapsed="0.000000"/>
+</if>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.328015" elapsed="0.001003"/>
+</kw>
+<kw name="Validate User Profile Data" owner="validation">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${json_data}[data][id]</arg>
+<arg>${id}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.330009" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${json_data}[data][email]</arg>
+<arg>${email}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.330009" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${json_data}[data][first_name]</arg>
+<arg>${first_name}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.332221" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${json_data}[data][last_name]</arg>
+<arg>${last_name}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.332221" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${json_data}[data][avatar]</arg>
+<arg>${avatar}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.332221" elapsed="0.000000"/>
+</kw>
+<arg>${json}</arg>
+<arg>${existing_user}[id]</arg>
+<arg>${existing_user}[email]</arg>
+<arg>${existing_user}[first_name]</arg>
+<arg>${existing_user}[last_name]</arg>
+<arg>${existing_user}[avatar]</arg>
+<status status="PASS" start="2026-03-11T17:19:01.329018" elapsed="0.003203"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:01.324009" elapsed="0.010311"/>
+</test>
+<test id="s1-t2" name="Get User Profile Not Found" line="22">
+<kw name="Get Missing User Profile" owner="api_user_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Create Reqres Session" owner="api.common">
+<status status="NOT RUN" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</kw>
+<kw name="Get User Profile By Id" owner="api.common">
+<var>${response}</var>
+<arg>${user_id}</arg>
+<status status="NOT RUN" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${status_code}</var>
+<arg>${response.status_code}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${response_json}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${status_code}</value>
+<value>${response_json}</value>
+<status status="NOT RUN" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</return>
+<status status="NOT RUN" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Should Not Be Equal As Integers" owner="BuiltIn">
+<arg>${user_id}</arg>
+<arg>${existing_user}[id]</arg>
+<doc>Fails if objects are equal after converting them to integers.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-11T17:19:01.335329" level="INFO">${response_json} = {}</msg>
+<var>${response_json}</var>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</kw>
+<return>
+<value>404</value>
+<value>${response_json}</value>
+<status status="PASS" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</return>
+<status status="PASS" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</if>
+<msg time="2026-03-11T17:19:01.335329" level="INFO">${status_code} = 404</msg>
+<msg time="2026-03-11T17:19:01.335329" level="INFO">${json} = {}</msg>
+<var>${status_code}</var>
+<var>${json}</var>
+<arg>${missing_user}[id]</arg>
+<status status="PASS" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real' and (${status_code} == 401 or ${status_code} == 403)">
+<kw name="Skip" owner="BuiltIn">
+<arg>Reqres API is not accessible from this environment (${status_code})</arg>
+<doc>Skips the rest of the current test.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</if>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${status_code}</arg>
+<arg>404</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Empty" owner="BuiltIn">
+<msg time="2026-03-11T17:19:01.335329" level="INFO">Length is 0.</msg>
+<arg>${json}</arg>
+<doc>Verifies that the given item is empty.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:01.334320" elapsed="0.001009"/>
+</test>
+<test id="s1-t3" name="Get User Profile Not Found Edge Zero" line="30">
+<kw name="Get Missing User Profile" owner="api_user_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Create Reqres Session" owner="api.common">
+<status status="NOT RUN" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</kw>
+<kw name="Get User Profile By Id" owner="api.common">
+<var>${response}</var>
+<arg>${user_id}</arg>
+<status status="NOT RUN" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${status_code}</var>
+<arg>${response.status_code}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${response_json}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${status_code}</value>
+<value>${response_json}</value>
+<status status="NOT RUN" start="2026-03-11T17:19:01.335329" elapsed="0.000000"/>
+</return>
+<status status="NOT RUN" start="2026-03-11T17:19:01.335329" elapsed="0.006736"/>
+</branch>
+<branch type="ELSE">
+<kw name="Should Not Be Equal As Integers" owner="BuiltIn">
+<arg>${user_id}</arg>
+<arg>${existing_user}[id]</arg>
+<doc>Fails if objects are equal after converting them to integers.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.342065" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-03-11T17:19:01.342065" level="INFO">${response_json} = {}</msg>
+<var>${response_json}</var>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.342065" elapsed="0.000000"/>
+</kw>
+<return>
+<value>404</value>
+<value>${response_json}</value>
+<status status="PASS" start="2026-03-11T17:19:01.342065" elapsed="0.000000"/>
+</return>
+<status status="PASS" start="2026-03-11T17:19:01.342065" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:01.335329" elapsed="0.006736"/>
+</if>
+<msg time="2026-03-11T17:19:01.342065" level="INFO">${status_code} = 404</msg>
+<msg time="2026-03-11T17:19:01.342065" level="INFO">${json} = {}</msg>
+<var>${status_code}</var>
+<var>${json}</var>
+<arg>${edge_missing_user}[id]</arg>
+<status status="PASS" start="2026-03-11T17:19:01.335329" elapsed="0.006736"/>
+</kw>
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real' and (${status_code} == 401 or ${status_code} == 403)">
+<kw name="Skip" owner="BuiltIn">
+<arg>Reqres API is not accessible from this environment (${status_code})</arg>
+<doc>Skips the rest of the current test.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:01.343907" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:01.343479" elapsed="0.000428"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:01.343479" elapsed="0.000428"/>
+</if>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${status_code}</arg>
+<arg>404</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.343907" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Empty" owner="BuiltIn">
+<msg time="2026-03-11T17:19:01.344909" level="INFO">Length is 0.</msg>
+<arg>${json}</arg>
+<doc>Verifies that the given item is empty.</doc>
+<status status="PASS" start="2026-03-11T17:19:01.344909" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:01.335329" elapsed="0.009580"/>
+</test>
+<status status="PASS" start="2026-03-11T17:19:01.044941" elapsed="0.300973"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Q3 Get User Profile Api" id="s1" pass="3" fail="0" skip="0">Q3 Get User Profile Api</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

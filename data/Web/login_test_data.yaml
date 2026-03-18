@@ -1,0 +1,15 @@
+valid_user:
+  username: "tomsmith"
+  password: "SuperSecretPassword!"
+
+invalid_password:
+  username: "tomsmith"
+  password: "Password!"
+
+invalid_username:
+  username: "tomholland"
+  password: "SuperSecretPassword!"
+
+invalid_both:
+  username: "unknown"
+  password: "bad-pass"

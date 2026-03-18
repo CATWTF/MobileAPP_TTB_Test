@@ -1,0 +1,2 @@
+API_BASE_URL: "https://reqres.in"
+USER_PROFILE_PATH: "/api/users"

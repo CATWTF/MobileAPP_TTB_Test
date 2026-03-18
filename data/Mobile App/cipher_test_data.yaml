@@ -1,0 +1,4 @@
+cipher_case_1:
+  encrypted: "VTAOG"
+  k: 2
+  expected: "TRYME"

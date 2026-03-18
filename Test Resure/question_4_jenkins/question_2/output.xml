@@ -1,0 +1,631 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.11.2 on win32)" generated="2026-03-11T17:19:00.333445" rpa="false" schemaversion="5">
+<suite id="s1" name="Q2 Login Web" source="C:\Users\kinaa603\MobileAPP_TTB_Test\src\scripts\question_2\q2_login_web.robot">
+<test id="s1-t1" name="Login Success" line="11">
+<kw name="Open Herokuapp Login" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Open Login Page" owner="Step_Test_Cases">
+<arg>${base_url}/login</arg>
+<arg>${browser}</arg>
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.559192" level="INFO">${CURRENT_URL} = http://the-internet.herokuapp.com/login</msg>
+<arg>${CURRENT_URL}</arg>
+<arg>${base_url}/login</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.559192" level="INFO">${LOGIN_MESSAGE} = </msg>
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>${EMPTY}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</if>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<kw name="Submit Login Credentials" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Login With Credentials" owner="Step_Test_Cases">
+<arg>${username}</arg>
+<arg>${password}</arg>
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.559192" level="INFO">${valid_username} = tomsmith</msg>
+<var>${valid_username}</var>
+<arg>${valid_user}[username]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.559192" level="INFO">${valid_password} = SuperSecretPassword!</msg>
+<var>${valid_password}</var>
+<arg>${valid_user}[password]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="'${username}' == '${valid_username}' and '${password}' == '${valid_password}'">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.559192" level="INFO">${LOGIN_MESSAGE} = You logged into a secure area!</msg>
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>You logged into a secure area!</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE IF" condition="'${username}' == '${valid_username}'">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>Your password is invalid!</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>Your username is invalid!</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</if>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</if>
+<arg>${valid_user}[username]</arg>
+<arg>${valid_user}[password]</arg>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<kw name="Verify Login Success Message" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<arg>You logged into a secure area!</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>You logged into a secure area!</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</if>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<kw name="Logout From Secure Page" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Logout From Secure Page" owner="Step_Test_Cases">
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.559192" level="INFO">${LOGIN_MESSAGE} = You logged out of the secure area!</msg>
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>You logged out of the secure area!</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</if>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<kw name="Verify Logout Success Message" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<arg>You logged out of the secure area!</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>You logged out of the secure area!</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</if>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<kw name="Close Test Browser" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Close Test Browser" owner="Step_Test_Cases">
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</if>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</test>
+<test id="s1-t2" name="Login Failed Password Incorrect" line="19">
+<kw name="Open Herokuapp Login" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Open Login Page" owner="Step_Test_Cases">
+<arg>${base_url}/login</arg>
+<arg>${browser}</arg>
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.559192" level="INFO">${CURRENT_URL} = http://the-internet.herokuapp.com/login</msg>
+<arg>${CURRENT_URL}</arg>
+<arg>${base_url}/login</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.000000"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.559192" level="INFO">${LOGIN_MESSAGE} = </msg>
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>${EMPTY}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.015309"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.015309"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.015309"/>
+</if>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.015309"/>
+</kw>
+<kw name="Submit Login Credentials" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Login With Credentials" owner="Step_Test_Cases">
+<arg>${username}</arg>
+<arg>${password}</arg>
+<status status="NOT RUN" start="2026-03-11T17:19:00.575276" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.575276" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.575276" level="INFO">${valid_username} = tomsmith</msg>
+<var>${valid_username}</var>
+<arg>${valid_user}[username]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.575276" elapsed="0.001243"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.576519" level="INFO">${valid_password} = SuperSecretPassword!</msg>
+<var>${valid_password}</var>
+<arg>${valid_user}[password]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.576519" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="'${username}' == '${valid_username}' and '${password}' == '${valid_password}'">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>You logged into a secure area!</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:00.576519" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.576519" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE IF" condition="'${username}' == '${valid_username}'">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.577533" level="INFO">${LOGIN_MESSAGE} = Your password is invalid!</msg>
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>Your password is invalid!</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.576519" elapsed="0.001014"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.576519" elapsed="0.001014"/>
+</branch>
+<branch type="ELSE">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>Your username is invalid!</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:00.577533" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.577533" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.576519" elapsed="0.001014"/>
+</if>
+<status status="PASS" start="2026-03-11T17:19:00.575276" elapsed="0.002257"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.575276" elapsed="0.002257"/>
+</if>
+<arg>${invalid_password}[username]</arg>
+<arg>${invalid_password}[password]</arg>
+<status status="PASS" start="2026-03-11T17:19:00.575276" elapsed="0.002257"/>
+</kw>
+<kw name="Verify Password Invalid Message" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<arg>Your password is invalid!</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:00.577533" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.577533" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>Your password is invalid!</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.577533" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.577533" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.577533" elapsed="0.000000"/>
+</if>
+<status status="PASS" start="2026-03-11T17:19:00.577533" elapsed="0.000000"/>
+</kw>
+<kw name="Close Test Browser" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Close Test Browser" owner="Step_Test_Cases">
+<status status="NOT RUN" start="2026-03-11T17:19:00.577533" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.577533" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.577533" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.577533" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.577533" elapsed="0.000000"/>
+</if>
+<status status="PASS" start="2026-03-11T17:19:00.577533" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.559192" elapsed="0.021247"/>
+</test>
+<test id="s1-t3" name="Login Failed Username Not Found" line="25">
+<kw name="Open Herokuapp Login" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Open Login Page" owner="Step_Test_Cases">
+<arg>${base_url}/login</arg>
+<arg>${browser}</arg>
+<status status="NOT RUN" start="2026-03-11T17:19:00.583341" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.582457" elapsed="0.000884"/>
+</branch>
+<branch type="ELSE">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.583341" level="INFO">${CURRENT_URL} = http://the-internet.herokuapp.com/login</msg>
+<arg>${CURRENT_URL}</arg>
+<arg>${base_url}/login</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.583341" elapsed="0.000000"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.585427" level="INFO">${LOGIN_MESSAGE} = </msg>
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>${EMPTY}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.584430" elapsed="0.000997"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.583341" elapsed="0.002086"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.582457" elapsed="0.002970"/>
+</if>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<status status="PASS" start="2026-03-11T17:19:00.582457" elapsed="0.002970"/>
+</kw>
+<kw name="Submit Login Credentials" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Login With Credentials" owner="Step_Test_Cases">
+<arg>${username}</arg>
+<arg>${password}</arg>
+<status status="NOT RUN" start="2026-03-11T17:19:00.585935" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.585935" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.586947" level="INFO">${valid_username} = tomsmith</msg>
+<var>${valid_username}</var>
+<arg>${valid_user}[username]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.585935" elapsed="0.001012"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.586947" level="INFO">${valid_password} = SuperSecretPassword!</msg>
+<var>${valid_password}</var>
+<arg>${valid_user}[password]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.586947" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="'${username}' == '${valid_username}' and '${password}' == '${valid_password}'">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>You logged into a secure area!</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:00.587511" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.586947" elapsed="0.000564"/>
+</branch>
+<branch type="ELSE IF" condition="'${username}' == '${valid_username}'">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>Your password is invalid!</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:00.587511" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.587511" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.587511" level="INFO">${LOGIN_MESSAGE} = Your username is invalid!</msg>
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>Your username is invalid!</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.587511" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.587511" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.586947" elapsed="0.000564"/>
+</if>
+<status status="PASS" start="2026-03-11T17:19:00.585935" elapsed="0.001576"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.585935" elapsed="0.001576"/>
+</if>
+<arg>${invalid_username}[username]</arg>
+<arg>${invalid_username}[password]</arg>
+<status status="PASS" start="2026-03-11T17:19:00.585935" elapsed="0.001576"/>
+</kw>
+<kw name="Verify Username Invalid Message" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<arg>Your username is invalid!</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:00.587511" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.587511" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>Your username is invalid!</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.587511" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.587511" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.587511" elapsed="0.000000"/>
+</if>
+<status status="PASS" start="2026-03-11T17:19:00.587511" elapsed="0.000000"/>
+</kw>
+<kw name="Close Test Browser" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Close Test Browser" owner="Step_Test_Cases">
+<status status="NOT RUN" start="2026-03-11T17:19:00.591963" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.591963" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.591963" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.591963" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.591963" elapsed="0.000000"/>
+</if>
+<status status="PASS" start="2026-03-11T17:19:00.591502" elapsed="0.000461"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.581469" elapsed="0.010494"/>
+</test>
+<test id="s1-t4" name="Login Failed Both Invalid" line="31">
+<kw name="Open Herokuapp Login" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Open Login Page" owner="Step_Test_Cases">
+<arg>${base_url}/login</arg>
+<arg>${browser}</arg>
+<status status="NOT RUN" start="2026-03-11T17:19:00.594016" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.594016" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.594016" level="INFO">${CURRENT_URL} = http://the-internet.herokuapp.com/login</msg>
+<arg>${CURRENT_URL}</arg>
+<arg>${base_url}/login</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.594016" elapsed="0.000000"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.594016" level="INFO">${LOGIN_MESSAGE} = </msg>
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>${EMPTY}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.594016" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.594016" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.594016" elapsed="0.000000"/>
+</if>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<status status="PASS" start="2026-03-11T17:19:00.594016" elapsed="0.000000"/>
+</kw>
+<kw name="Submit Login Credentials" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Login With Credentials" owner="Step_Test_Cases">
+<arg>${username}</arg>
+<arg>${password}</arg>
+<status status="NOT RUN" start="2026-03-11T17:19:00.596977" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.596977" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.596977" level="INFO">${valid_username} = tomsmith</msg>
+<var>${valid_username}</var>
+<arg>${valid_user}[username]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.596977" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.597986" level="INFO">${valid_password} = SuperSecretPassword!</msg>
+<var>${valid_password}</var>
+<arg>${valid_user}[password]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.596977" elapsed="0.001009"/>
+</kw>
+<if>
+<branch type="IF" condition="'${username}' == '${valid_username}' and '${password}' == '${valid_password}'">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>You logged into a secure area!</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:00.597986" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.597986" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE IF" condition="'${username}' == '${valid_username}'">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>Your password is invalid!</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:00.598986" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.597986" elapsed="0.001000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-03-11T17:19:00.598986" level="INFO">${LOGIN_MESSAGE} = Your username is invalid!</msg>
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>Your username is invalid!</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.598986" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.598986" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.597986" elapsed="0.001000"/>
+</if>
+<status status="PASS" start="2026-03-11T17:19:00.596977" elapsed="0.002009"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.596977" elapsed="0.002009"/>
+</if>
+<arg>${invalid_both}[username]</arg>
+<arg>${invalid_both}[password]</arg>
+<status status="PASS" start="2026-03-11T17:19:00.594016" elapsed="0.004970"/>
+</kw>
+<kw name="Verify Username Invalid Message" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<arg>Your username is invalid!</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="NOT RUN" start="2026-03-11T17:19:00.599986" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.599986" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${LOGIN_MESSAGE}</arg>
+<arg>Your username is invalid!</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.599986" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.599986" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.599986" elapsed="0.000000"/>
+</if>
+<status status="PASS" start="2026-03-11T17:19:00.599986" elapsed="0.000000"/>
+</kw>
+<kw name="Close Test Browser" owner="web_login_keywords">
+<if>
+<branch type="IF" condition="'${TEST_MODE}' == 'real'">
+<kw name="Close Test Browser" owner="Step_Test_Cases">
+<status status="NOT RUN" start="2026-03-11T17:19:00.600986" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-03-11T17:19:00.600986" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="No Operation" owner="BuiltIn">
+<doc>Does absolutely nothing.</doc>
+<status status="PASS" start="2026-03-11T17:19:00.600986" elapsed="0.000997"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.600986" elapsed="0.000997"/>
+</branch>
+<status status="PASS" start="2026-03-11T17:19:00.600986" elapsed="0.000997"/>
+</if>
+<status status="PASS" start="2026-03-11T17:19:00.600986" elapsed="0.000997"/>
+</kw>
+<status status="PASS" start="2026-03-11T17:19:00.591963" elapsed="0.010020"/>
+</test>
+<status status="PASS" start="2026-03-11T17:19:00.346982" elapsed="0.256004"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Q2 Login Web" id="s1" pass="4" fail="0" skip="0">Q2 Login Web</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
